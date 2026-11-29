@@ -347,13 +347,27 @@ body.running.hide-panels .left,body.running.hide-panels .right,body.running.hide
 .case[aria-pressed="true"]{opacity:1;border-color:var(--accent)}
 
 .sheet.studio{padding:0;flex-direction:row;gap:0;height:min(640px,88vh);overflow:hidden}
-.st-nav{width:200px;flex:none;border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:3px;background:var(--panel-2)}
+.st-nav{width:210px;flex:none;border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:3px;background:var(--panel-2)}
 .st-nav .ttl{display:flex;align-items:center;gap:8px;font:700 16px var(--f-num);padding:0 8px 12px}
-.st-nav button{border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:9px;cursor:pointer;color:var(--muted);font-size:14px}
-.st-nav button:hover{color:var(--text)}
-.st-nav button[aria-current="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--text);font-weight:600}
-.st-nav .sp{flex:1}
-.st-main{flex:1;min-width:0;overflow:auto;padding:18px 20px 22px;display:flex;flex-direction:column;gap:16px}
+.st-tabs{display:flex;flex-direction:column;gap:3px}
+.st-tabs button{display:flex;align-items:center;border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:9px;cursor:pointer;color:var(--muted);font-size:14px}
+.st-tabs button:hover{color:var(--text)}
+.st-tabs .ic{--ic:currentColor;width:17px;height:17px;margin-right:10px;filter:none}
+.st-tabs button[aria-current="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--text);font-weight:600}
+.st-tabs button[aria-current="true"] .ic{--ic:var(--accent)}
+.st-done{margin-top:auto}
+.st-main{flex:1;min-width:0;overflow:auto;display:flex;flex-direction:column}
+.st-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:16px}
+/* live preview of the look, at the top of the studio */
+.st-prev{position:sticky;top:0;z-index:3;flex:none;height:128px;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 20px -14px rgba(0,0,0,.6)}
+.st-prev canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st-prev .pv-in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+body .sheet .st-prev .time{font-size:calc(50px * var(--timer-scale))}
+.st-prev .pv-row{display:flex;gap:8px}
+.st-prev .pv-card{border-radius:var(--radius);padding:5px 12px;display:flex;gap:8px;align-items:baseline}
+.st-prev .pv-card small{font:700 11px var(--f-ui);color:var(--muted);text-transform:uppercase}
+.st-prev .pv-card b{font:700 15px var(--f-num)}
+.st-prev .pv-tag{position:absolute;left:10px;top:8px;font:700 10.5px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:99px}
 .st-main h3{font-size:20px}
 .st-main .sub{color:var(--muted);font-size:13.5px;margin-top:-10px}
 .scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
@@ -533,6 +547,18 @@ textarea{width:100%;min-height:90px;background:var(--panel-2);border:1px solid v
   body.m .sheet,body.m .sheet.wide,body.m .sheet.studio{width:100%;height:100%;max-height:100%;border-radius:0;border:0}
   body.m .sheet:not(.studio){padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
   body.m .st-nav{padding-top:max(10px,env(safe-area-inset-top))}
+  body.m .st-prev{height:150px}
+  body.m .st-body{padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+  body.m .presets{grid-template-columns:1fr 1fr;gap:10px}
+  body.m .preset .pv{height:68px}
+  body.m .preset .pv b{font-size:26px}
+  body.m .preset .pd{font-size:11.5px;line-height:1.3}
+  body.m .scenes{grid-template-columns:1fr 1fr;gap:8px}
+  body.m .fonts{grid-template-columns:1fr 1fr;gap:8px}
+  body.m .fontc .big{font-size:28px}
+  body.m .swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  body.m .swc{min-width:0}
+  body.m .lays{display:none}
   body.m .toast{bottom:calc(96px + env(safe-area-inset-bottom));max-width:calc(100% - 32px)}
 }
 
@@ -640,7 +666,7 @@ textarea{width:100%;min-height:90px;background:var(--panel-2);border:1px solid v
   #mTabs button{flex-direction:row;justify-content:center;gap:6px;padding:6px 2px}
   #mTabs svg{width:20px;height:20px}
   #mTabs button[aria-current="true"]::after{bottom:-4px}
-  body.m[data-tab="timer"] .app{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"mtop zone" "scr zone" "mst pen";gap:10px;padding-bottom:calc(62px + env(safe-area-inset-bottom));overflow:hidden}
+  body.m[data-tab="timer"] .app{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"mtop zone" "scr zone" "mst pen";gap:10px;padding-bottom:calc(62px + env(safe-area-inset-bottom));overflow-y:auto}
   body.m[data-tab="timer"] .app .scr{max-height:none;min-height:0;padding:10px 12px}
   body.m[data-tab="timer"] .zone{min-height:0}
   body.m[data-tab="timer"] .b3{display:none}
@@ -655,6 +681,13 @@ textarea{width:100%;min-height:90px;background:var(--panel-2);border:1px solid v
   body.m .sheet.v3d .vctl{grid-area:ctl}
   body.m .sheet.v3d .vfoot{grid-area:foot}
   body.m .sheet.v3d .vwrap{grid-area:wrap;width:min(100%,82vh);justify-self:center;align-self:center}
+  /* studio: one header row, preview scrolls away */
+  body.m .st-nav{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ttl tabs done";padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
+  body.m .st-tabs{margin:0;padding:0}
+  body.m .st-prev{position:relative;height:110px}
+  body.m .st-body{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  body.m .presets,body.m .scenes,body.m .fonts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.m .swatches{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
 @media (max-width:1180px){ .app{grid-template-columns:250px minmax(0,1fr) 280px} }
@@ -667,9 +700,14 @@ textarea{width:100%;min-height:90px;background:var(--panel-2);border:1px solid v
   .b1,.b2,.b3{height:230px}
   .toggles{margin-left:0}
   .sheet.studio{flex-direction:column;height:88vh}
-  .st-nav{width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:10px}
-  .st-nav .ttl{width:100%;padding-bottom:4px}
-  .st-nav .sp{display:none}
+  .st-nav{width:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ttl done" "tabs tabs";align-items:center;gap:10px;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}
+  .st-nav .ttl{grid-area:ttl;padding:0 2px}
+  .st-done{grid-area:done;margin:0}
+  .st-tabs{grid-area:tabs;flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 2px;scroll-padding:0 12px}
+  .st-tabs::-webkit-scrollbar{display:none}
+  .st-tabs button{flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:13.5px}
+  .st-tabs button[aria-current="true"]{background:linear-gradient(110deg,var(--accent),var(--accent-2));border-color:transparent;color:var(--ink)}
+  .st-tabs button[aria-current="true"] .ic{--ic:var(--ink)}
   .set{grid-template-columns:1fr 56px}
   .set > div:first-child{grid-column:1 / -1}
   .set .opts,.set .wide{grid-column:1 / -1}
@@ -681,6 +719,8 @@ textarea{width:100%;min-height:90px;background:var(--panel-2);border:1px solid v
   .keys{display:none}
   .reveal{flex-direction:column;align-items:flex-start}
 }
+/* phone layout scrolls inside .app, so the page itself must stay one screen tall (must come after the 980px block) */
+@media (max-width:760px), (max-height:500px) and (pointer:coarse){ html,body{height:100%} }
 @media (prefers-reduced-motion:reduce){ *{transition:none !important} }
 </style>
 </head>
@@ -703,6 +743,10 @@ textarea{width:100%;min-height:90px;background:var(--panel-2);border:1px solid v
   <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="7" r="1.6"/><circle cx="17" cy="5" r="1.1"/><circle cx="13" cy="12" r="2.2"/><circle cx="5.5" cy="17.5" r="1.1"/><circle cx="18" cy="17" r="1.6"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4.5h16V7M12 4.5v15M8.5 19.5h7"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
 </defs></svg>
 <div id="bgMedia" aria-hidden="true" hidden></div>
@@ -2348,7 +2392,7 @@ textarea{width:100%;min-height:90px;background:var(--panel-2);border:1px solid v
   });
 
   /* ---------- studio (settings) ---------- */
-  const SECS = [['look', 'ลุคสำเร็จรูป'], ['bg', 'พื้นหลัง'], ['fx', 'เอฟเฟกต์ลอย'], ['font', 'ฟอนต์และตัวเลข'], ['color', 'สีธีม'], ['cards', 'สไตล์การ์ด'], ['layout', 'เลย์เอาต์'], ['goals', 'เป้าหมาย'], ['data', 'ข้อมูล']];
+  const SECS = [['look', 'ลุคสำเร็จรูป', 'sparkle'], ['bg', 'พื้นหลัง', 'image'], ['fx', 'เอฟเฟกต์ลอย', 'dots'], ['font', 'ฟอนต์และตัวเลข', 'type'], ['color', 'สีธีม', 'palette'], ['cards', 'สไตล์การ์ด', 'stack'], ['layout', 'เลย์เอาต์', 'layout'], ['goals', 'เป้าหมาย', 'target'], ['data', 'ข้อมูล', 'download']];
   const UNITS = { speed: '×', blur: 'px', radius: 'px', gradAngle: '°', mBlur: 'px' };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const setRow = (name, desc, inner) => `<div class="set"><div><div class="nm">${name}</div><div class="ds">${desc}</div></div>${inner}</div>`;
@@ -2450,10 +2494,39 @@ textarea{width:100%;min-height:90px;background:var(--panel-2);border:1px solid v
   function openStudio(sec) {
     studioSec = sec;
     openModal(`<nav class="st-nav"><div class="ttl"><span class="grad">✦</span> สตูดิโอ</div>
-      ${SECS.map(([k, l]) => `<button type="button" data-act="sec:${k}" aria-current="${k === sec}">${l}</button>`).join('')}
-      <span class="sp"></span><button type="button" data-act="close" data-focus>ปิด</button></nav>
-      <div class="st-main">${studioBody(sec)}</div>`, studioAct, 'wide studio', 'studio');
-    drawThumbs();
+      <div class="st-tabs">${SECS.map(([k, l, ic]) => `<button type="button" data-act="sec:${k}" aria-current="${k === sec}"><svg class="ic"><use href="#i-${ic}"/></svg>${l}</button>`).join('')}</div>
+      <button class="btn pri st-done" type="button" data-act="close" data-focus>เสร็จ</button></nav>
+      <div class="st-main"><div class="st-prev" aria-hidden="true"><canvas></canvas><span class="pv-tag">ตัวอย่างหน้าตา</span>
+        <div class="pv-in"><span class="time">12.34</span><span class="pv-row"><span class="glass pv-card"><small>ao5</small><b>13.07</b></span><span class="glass pv-card"><small>ao12</small><b>13.52</b></span></span></div></div>
+      <div class="st-body">${studioBody(sec)}</div></div>`, studioAct, 'wide studio', 'studio');
+    drawThumbs(); showSecTab(); drawPrev();
+  }
+  function showSecTab() {
+    const b = sheet.querySelector('.st-tabs [aria-current="true"]'), bar = sheet.querySelector('.st-tabs');
+    if (b && bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2;
+  }
+  // The preview copies the real background layers (scene or picture, tint, floating effects) into a small canvas.
+  let prevRaf = 0, prevOdd = false;
+  const coverRect = (sw, sh, W, H) => { const s = Math.min(sw / W, sh / H); return [(sw - W * s) / 2, (sh - H * s) / 2, W * s, H * s]; };
+  function drawPrev() {
+    cancelAnimationFrame(prevRaf);
+    const c = sheet.querySelector('.st-prev canvas');
+    if (!c || modalEl.hidden || sheet.dataset.kind !== 'studio') return;
+    prevRaf = requestAnimationFrame(drawPrev);
+    prevOdd = !prevOdd; if (prevOdd) return; // about 30 frames a second is plenty
+    const k = Math.min(2, window.devicePixelRatio || 1), W = Math.round(c.clientWidth * k), H = Math.round(c.clientHeight * k);
+    if (!W || !H) return;
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const ctx = c.getContext('2d'), u = state.ui;
+    try {
+      ctx.globalAlpha = 1; ctx.filter = 'none';
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0b0d15'; ctx.fillRect(0, 0, W, H);
+      const box = $('#bgMedia'), m = !box.hidden && box.querySelector('img,video'), mw = m && (m.videoWidth || m.naturalWidth), mh = m && (m.videoHeight || m.naturalHeight);
+      if (mw && mh) { ctx.filter = `blur(${u.mBlur * k * 0.5}px) brightness(${u.bright / 100})`; ctx.drawImage(m, ...coverRect(mw, mh, W, H), 0, 0, W, H); ctx.filter = 'none'; }
+      else if (cv.width && cv.height) { ctx.globalAlpha = u.bright / 100; ctx.drawImage(cv, ...coverRect(cv.width, cv.height, W, H), 0, 0, W, H); ctx.globalAlpha = 1; }
+      ctx.fillStyle = $('#bgDim').style.background || 'transparent'; ctx.fillRect(0, 0, W, H);
+      if (ovc.width && ovc.height) ctx.drawImage(ovc, ...coverRect(ovc.width, ovc.height, W, H), 0, 0, W, H);
+    } catch (e) { /* the preview is optional */ }
   }
   function drawThumbs() {
     sheet.querySelectorAll('canvas.thumb').forEach(c => {
@@ -2464,15 +2537,15 @@ textarea{width:100%;min-height:90px;background:var(--panel-2);border:1px solid v
       } catch (e) { /* thumbnail is optional */ }
     });
   }
-  function rerenderStudio() {
-    const main = sheet.querySelector('.st-main'); if (!main) return;
-    const top = main.scrollTop; main.innerHTML = studioBody(studioSec); main.scrollTop = top;
-    sheet.querySelectorAll('.st-nav button[data-act^="sec:"]').forEach(b => b.setAttribute('aria-current', String(b.dataset.act === 'sec:' + studioSec)));
+  function rerenderStudio(toTop) {
+    const main = sheet.querySelector('.st-main'), body = sheet.querySelector('.st-body'); if (!main || !body) return;
+    const top = main.scrollTop; body.innerHTML = studioBody(studioSec); main.scrollTop = toTop ? 0 : top;
+    sheet.querySelectorAll('.st-tabs button[data-act^="sec:"]').forEach(b => b.setAttribute('aria-current', String(b.dataset.act === 'sec:' + studioSec)));
     drawThumbs();
   }
   function studioAct(act) {
     const i = act.indexOf(':'), k = i < 0 ? act : act.slice(0, i), v = i < 0 ? '' : act.slice(i + 1), u = state.ui;
-    if (k === 'sec') { studioSec = v; rerenderStudio(); return; }
+    if (k === 'sec') { studioSec = v; rerenderStudio(true); showSecTab(); return; }
     if (k === 'preset') {
       const p = PRESETS[+v]; if (!p) return;
       Object.assign(u, JSON.parse(JSON.stringify(p.ui))); state.skin = p.skin; if (p.custom) state.custom = Object.assign({}, p.custom);
@@ -2610,6 +2683,7 @@ textarea{width:100%;min-height:90px;background:var(--panel-2);border:1px solid v
     'สั่นเบาๆ ตอนพร้อมเริ่ม ตอนหยุด และตอนตรวจดูครบ 8/12 วิ': 'A light buzz when ready, when you stop, and at 8/12 s of inspection',
     'กันจอดับ': 'Keep screen on',
     'จอไม่ดับเองตอนอยู่หน้าจับเวลา': 'The screen stays on while you are on the timer page',
+    'ตัวอย่างหน้าตา': 'Preview',
   });
   const EN_KEYS = Object.keys(EN).sort((a, b) => b.length - a.length);
   const HAS_TH = /[฀-๿]/;
